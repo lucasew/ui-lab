@@ -2,7 +2,7 @@
 	import './ciborg.css';
 	import type { Snippet } from 'svelte';
 	import Sidebar from './Sidebar.svelte';
-	import { Button } from '$lib/shadcn/ui/button';
+	import { Button } from '#lib/shadcn/ui/button/index.js';
 
 	interface SidebarItem {
 		label: string;
@@ -13,6 +13,7 @@
 
 	interface Props {
 		sidebarItems?: SidebarItem[];
+		activeNav?: string;
 		user?: { name: string; avatar?: string };
 		children?: Snippet;
 		fab?: boolean;
@@ -22,18 +23,26 @@
 
 	let {
 		sidebarItems = [],
+		activeNav,
 		user,
 		children,
 		fab = false,
 		mainWidth = 'full',
 		class: className = ''
 	}: Props = $props();
+
+	const navItems = $derived(
+		sidebarItems.map((item) => ({
+			...item,
+			active: activeNav ? item.label === activeNav : item.active
+		}))
+	);
 </script>
 
 <div
 	class="relative flex h-[980px] w-[1280px] overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] {className}"
 >
-	<Sidebar {user} items={sidebarItems} />
+	<Sidebar {user} items={navItems} />
 	<main
 		class="flex flex-1 flex-col gap-6 bg-[var(--background)] p-6"
 		style="width: {mainWidth === '1024' ? '1024px' : '100%'};"
