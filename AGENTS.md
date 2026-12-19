@@ -9,6 +9,7 @@
 You are able to use the Svelte MCP server, where you have access to comprehensive Svelte 5 and SvelteKit documentation. Here's how to use the available tools effectively:
 
 ## Shadcn
+
 To add components use `npx shadcn-svelte@latest add COMPONENT`
 
 ## Available MCP Tools:
@@ -34,6 +35,7 @@ Generates a Svelte Playground link with the provided code.
 After completing the code, ask the user if they want a playground link. Only call this tool after user confirmation and NEVER if code was written to files in their project.
 
 ## Where To Find Things
+
 - `src/lib/shadcn/` -> UI Components
 - `src/routes/` -> SvelteKit Application Pages
 - `src/lib/utils/` -> Shared utilities (e.g. error-reporting.ts)
