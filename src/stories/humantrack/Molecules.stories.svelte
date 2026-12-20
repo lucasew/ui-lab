@@ -1,5 +1,5 @@
 <script module lang="ts">
-	import { defineMeta } from '@storybook/addon-svelte-csf';
+	import { defineMeta } from '@storybook/sveltekit';
 	import AiBanner from './AiBanner.svelte';
 	import GoalScaleCard from './GoalScaleCard.svelte';
 	import HeaderBar from './HeaderBar.svelte';
