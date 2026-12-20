@@ -31,18 +31,17 @@
 		class: className = ''
 	}: Props = $props();
 
-	const navItems = $derived(
-		sidebarItems.map((item) => ({
-			...item,
-			active: activeNav ? item.label === activeNav : item.active
-		}))
+	const resolvedSidebarItems = $derived(
+		activeNav
+			? sidebarItems.map((item) => ({ ...item, active: item.label === activeNav }))
+			: sidebarItems
 	);
 </script>
 
 <div
 	class="relative flex h-[980px] w-[1280px] overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] {className}"
 >
-	<Sidebar {user} items={navItems} />
+	<Sidebar {user} items={resolvedSidebarItems} />
 	<main
 		class="flex flex-1 flex-col gap-6 bg-[var(--background)] p-6"
 		style="width: {mainWidth === '1024' ? '1024px' : '100%'};"

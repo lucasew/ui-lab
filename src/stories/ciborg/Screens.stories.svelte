@@ -52,13 +52,7 @@
 </script>
 
 <Story name="Overview">
-	<Screen
-		{sidebarItems}
-		activeNav="Overview"
-		user={{ name: 'John Doe' }}
-		fab={true}
-		mainWidth="1024"
-	>
+	<Screen {sidebarItems} user={{ name: 'John Doe' }} fab={true} mainWidth="1024">
 		<div class="space-y-6">
 			<div class="flex items-center justify-between">
 				<div class="space-y-1">
@@ -117,7 +111,7 @@
 </Story>
 
 <Story name="Chats">
-	<Screen {sidebarItems} activeNav="Chats" user={{ name: 'John Doe' }}>
+	<Screen {sidebarItems} user={{ name: 'John Doe' }}>
 		<div class="space-y-5">
 			<div class="flex items-center justify-between">
 				<div class="space-y-1">
@@ -176,7 +170,7 @@
 </Story>
 
 <Story name="Workers">
-	<Screen {sidebarItems} activeNav="Workers" user={{ name: 'John Doe' }}>
+	<Screen {sidebarItems} user={{ name: 'John Doe' }}>
 		<div class="space-y-6">
 			<div class="flex items-center justify-between">
 				<div class="space-y-1">
