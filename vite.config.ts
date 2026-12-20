@@ -3,13 +3,26 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
 import { sveltekit } from '@sveltejs/kit/vite';
+import adapter from '@sveltejs/adapter-auto';
+import { mdsvex } from 'mdsvex';
 import path from 'node:path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 const dirname = import.meta.dirname;
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-	plugins: [tailwindcss(), sveltekit(), devtoolsJson()],
+	plugins: [
+		tailwindcss(),
+		sveltekit({
+			adapter: adapter(),
+			alias: { $lib: 'src/lib' },
+			preprocess: [mdsvex()],
+			extensions: ['.svelte', '.svx'],
+			dynamicCompileOptions: ({ filename }) =>
+				filename.includes('node_modules') ? undefined : { runes: true }
+		}),
+		devtoolsJson()
+	],
 	test: {
 		expect: {
 			requireAssertions: true
@@ -62,8 +75,7 @@ export default defineConfig({
 								browser: 'chromium'
 							}
 						]
-					},
-					setupFiles: ['.storybook/vitest.setup.ts']
+					}
 				}
 			}
 		]
