@@ -2,7 +2,7 @@
 
 - **Language**: TypeScript
 - **Package Manager**: npm
-- **Add-ons**: prettier, eslint, vitest, playwright, tailwindcss, sveltekit-adapter, devtools-json, mdsvex, storybook, mcp
+- **Add-ons**: prettier, oxlint, vitest, playwright, tailwindcss, sveltekit-adapter, devtools-json, mdsvex, storybook, mcp
 
 ---
 
