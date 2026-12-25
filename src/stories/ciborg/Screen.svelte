@@ -12,6 +12,7 @@
 	}
 
 	interface Props {
+		activeNav?: string;
 		sidebarItems?: SidebarItem[];
 		activeNav?: string;
 		user?: { name: string; avatar?: string };
@@ -22,6 +23,7 @@
 	}
 
 	let {
+		activeNav,
 		sidebarItems = [],
 		activeNav,
 		user,
